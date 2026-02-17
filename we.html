@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Header + Hero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+  
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html{
+scroll-behavior:smooth;
+}
+
+
+
+
+body {
+    background-color: #eef4e2;
+    color: #eef4e2;
+}
+
+
+
+
+
+
+spline-viewer{
+width:100%;
+height:80vh;
+max-height:800px;
+min-height:500px;
+object-fit:contain!important;
+}
+
+
+.hero-wrap{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+}
+
+.hero-content{
+flex:1;
+color:#3e5261;
+}
+
+.hero-content h1{
+font-size:48px;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.hero-content p{
+max-width:500px;
+line-height:1.7;
+margin-bottom:25px;
+color:#4b5563;
+}
+
+.hero .slider{
+flex:1;
+height:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hero .slider{
+display:flex;
+align-items:center;
+justify-content:center;
+height:100%;
+}
+
+spline-viewer{
+width:100%;
+height:100%;
+max-height:100vh;
+object-fit:contain;
+}
+
+
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+.hero-wrap{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-content h1{
+font-size:32px;
+}
+
+.hero-content p{
+margin:auto auto 25px;
+}
+}
+
+
+
+
+
+
+        .center {
+
+            display: flex;
+            justify-content: center;
+        }
+
+
+        /* GLOBAL CONTAINER */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            background:#5f7f6a;
+            border-bottom: 2px solid #eee;
+            z-index: 999;
+        }
+
+        header.scrolled {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 20px;
+            color: #111827;
+        }
+
+        .logo img {
+            width: 80px;           
+        }
+
+        /* NAV */
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 20px;
+        }
+
+        nav a:hover {
+            color: #222122;
+        }
+
+        /* BUTTON */
+
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #f3f4f6;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cta:hover {
+            background: #e5e7eb;
+        }
+
+        .cta svg {
+            width: 16px;
+        }
+
+        /* HAMBURGER */
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #f5f0f0;
+        }
+
+        /* ================= HERO ================= */
+.hero{
+width:100%;
+height:100vh;
+overflow:visible;
+}
+
+.slider{
+position:relative;
+width:100%;
+height:100%;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:opacity 1.2s ease;
+}
+
+.slide.active{
+opacity:1;
+}
+
+
+        /* ---------------- GALLERY SECTION ---------------- */
+
+
+.gallery,
+.testimonials {
+    padding: 100px 0px;
+    /* background-color:#9fb59a; */
+}
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* TOP TEXT */
+
+        .gallery-header {
+            display: flex;
+            margin-bottom: 60px;
+        }
+
+        .gallery-header h1 {
+            flex: 1;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .gallery-header p {
+            flex: 2;
+            padding-left: 40px;
+            line-height: 1.6;
+            color: #4b5563;
+        }
+
+        /* GRID */
+
+        .gallery-grid {
+            display: flex;
+            padding: 10px 0px;
+            gap: 10px;
+        }
+
+        .gallery-col {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+/* ===== GALLERY LIGHTBOX ===== */
+
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:99999;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+.lightbox-close{
+position:absolute;
+top:20px;
+right:30px;
+font-size:40px;
+color:white;
+cursor:pointer;
+}
+
+
+#hero,
+#services,
+#gallery,
+#contact,
+#About{
+scroll-margin-top:120px;
+}
+        /* SIZES */
+
+        /* .half {
+            width: 48%;
+            height: 180px;
+        }
+
+        .full {
+            width: 100%;
+            height: 240px;
+        } */
+
+
+        /* number animation */
+
+        .stats {
+            padding: 20px;
+            background: #fff;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 30px;
+        }
+
+        .stat h2 {
+            font-size: 30px;
+            color:#5f7f6a;
+            margin-bottom: 8px;
+        }
+
+        .stat p {
+            color: #6b7280;
+        }
+
+        .stat {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .6s ease;
+        }
+
+        .stat.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+
+ 
+
+/* ================= SERVICES SECTION ================= */
+
+.services-section{
+  padding:80px 8%;
+  color:#fff;
+}
+
+.services-small-title{
+  text-align:center;
+  letter-spacing:2px;
+  font-size:13px;
+  color: #3e5261;
+  margin-bottom:15px;
+}
+.services-main-title{
+    color: rgb(62 82 97);
+  text-align:center;
+  font-size:36px;
+  max-width:700px;
+  margin:0 auto 60px;
+  line-height:1.3;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+  gap:40px;
+}
+
+.services-card{
+    min-width: 300px;
+    background: #9fb59a;
+    text-align: center;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+    transform: translateY(0);
+    opacity: 1;
+  transform:translateY(40px);
+  opacity:0;
+  transition:.5s ease;
+}
+
+.services-card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.services-card:hover{
+  transform:translateY(-12px);
+ box-shadow:0 20px 40px rgba(95,127,106,.4);
+}
+
+.services-icon{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.services-card h3{
+    color: #eef4e2;
+  margin-bottom:12px;
+  font-size:22px;
+}
+
+.services-card p{
+  color:#000000;
+  font-size:14px;
+  line-height:1.6;
+}
+
+
+
+        /* ================================ */
+
+        /* testimonial */
+
+        .testimonials {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+              .testimonials   .containers {
+            max-width: 1200px;
+            margin: auto;
+            padding: 10px;
+            
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+
+        /* TRACK */
+
+        .track {
+            overflow: hidden;
+        }
+
+        /* ROWS */
+
+        .row {
+            display: flex;
+            gap: 40px;
+            padding: 40px 0;
+            width: max-content;
+            animation: scroll-left 25s linear infinite;
+        }
+
+        .row.reverse {
+            animation: scroll-right 25s linear infinite;
+        }
+
+        /* PAUSE ON HOVER */
+
+        .track:hover .row {
+            animation-play-state: paused;
+        }
+
+        /* CARD */
+
+        .card {
+            min-width: 300px;
+            background: #5f7f6a;
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        /* IMAGE */
+
+        .card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        /* TEXT */
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* BAR */
+
+        .bar {
+            width: 40px;
+            height: 4px;
+            background: #eef4e2;
+            margin: 10px auto;
+            border-radius: 10px;
+        }
+
+        /* NAME */
+
+        h2 {
+            font-size: 40px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            /* color: #eef4e2; */
+            color: #3e5272;
+        }
+
+        .card  h2 {
+
+            color: #eef4e2;
+
+        }
+
+
+        .role {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            from {
+                transform: translateX(-50%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+
+
+        /* contact */
+
+
+        .contact {
+            position: relative;
+            min-height: 600px;
+        }
+
+        /* MAP */
+
+        .map {
+            position: absolute;
+            inset: 0;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* CONTAINER */
+
+        /* FORM CARD */
+
+        .form-box {
+            width: 100%;
+            max-width: 420px;
+            background: #5f7f6a ;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+        }
+
+        /* HEADINGS */
+
+        .form-box h2 {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .form-box p {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        /* INPUTS */
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            color: #ffffff;
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ffffff;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #9fb59a;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, .2);
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        /* BUTTON */
+
+        .contact button{
+            background: #9fb59a;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+
+        /* FOOT NOTE */
+
+        .note {
+            font-size: 12px;
+            margin-top: 10px;
+            color: #ffffff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 20px;
+        }
+
+        /* CONTAINER */
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* LOGO */
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 20px;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .footer-logo svg {
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+            background: #6366f1;
+            border-radius: 50%;
+            color: white;
+        }
+
+        /* COPYRIGHT */
+
+        .copy {
+            font-size: 14px;
+            color: #6b7280;
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 2px solid #e5e7eb;
+        }
+
+        /* SOCIALS */
+
+        .socials {
+            margin-left: auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .socials a {
+            color: #6b7280;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            color: #111827;
+            transform: translateY(-3px);
+        }
+
+
+        /* SCROLL REVEAL */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SIDE REVEAL */
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: 1s ease;
+        }
+
+        .reveal-right.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* SCALE REVEAL */
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(.85);
+            transition: .8s ease;
+        }
+
+        .reveal-scale.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ================= PAGE LOADER ================= */
+
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity .6s ease, visibility .6s ease;
+        }
+
+        #page-loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* SPINNER */
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+
+
+        /* ================= TABLET RESPONSIVE (max-width:768px) ================= */
+  @media (max-width:1100px) {
+
+        .gallery-grid {
+    display: grid;
+    padding: 10px 0px;
+    gap: 10px;
+}
+  }
+
+        @media (max-width:768px) {
+
+            /* HEADER */
+
+            .container {
+                gap: 20px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                order: 3;
+            }
+
+            .cta {
+                order: 2;
+            }
+
+            /* HERO */
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: auto auto 25px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin-top: 40px;
+            }
+
+            /* GALLERY */
+
+            .gallery-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .gallery-header h2 {
+                font-size: 50px;
+            }
+
+            .gallery-grid {
+                flex-direction: column;
+            }
+
+            .gallery-col {
+                width: 100%;
+            }
+
+            /* .half,
+            .full {
+                width: 100%;
+                height: 220px;
+            } */
+
+            /* STATS */
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* TESTIMONIAL */
+
+            .card {
+                min-width: 260px;
+            }
+
+            /* CONTACT */
+
+            .contact .container {
+                justify-content: center;
+            }
+
+            .form-box {
+                max-width: 100%;
+            }
+
+
+            /* ========== */
+
+
+              .main-title{font-size:26px;}
+
+
+            /* ========== */
+            
+            
+            /* FOOTER */
+
+            .footer-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .copy {
+                border: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .socials {
+                margin: auto;
+            }
+
+        }
+
+
+        /* ================= MOBILE RESPONSIVE (360px–375px) ================= */
+
+        @media (max-width:475px) {
+
+            /* HEADER */
+
+            header .container {
+                gap: 30px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            /* NAV MOBILE */
+
+            nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 15px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            /* HERO */
+
+            .hero {
+                padding: 50px 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 26px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+
+            .hero-image {
+                margin-top: 30px;
+            }
+
+            /* GALLERY */
+
+            .gallery {
+                padding: 60px 15px;
+            }
+
+            .gallery-grid {
+                flex-direction: column;
+            }
+
+            .gallery-col {
+                width: 100%;
+            }
+
+            /* .half,
+            .full {
+                width: 100%;
+                height: 180px;
+            } */
+
+            .gallery-header h2 {
+                font-size: 30px;
+            }
+
+            /* STATS */
+
+            .stats {
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            /* TESTIMONIALS */
+
+            .row {
+                gap: 20px;
+            }
+
+            .card {
+                min-width: 240px;
+                padding: 20px;
+            }
+
+            .card p {
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+            h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+            /* CONTACT */
+
+            .contact {
+                min-height: auto;
+            }
+
+            .contact .container {
+                padding: 20px;
+            }
+
+            .form-box {
+                padding: 20px;
+            }
+
+            .form-box h2 {
+                font-size: 16px;
+                color: #111;
+                margin-bottom: 10px;
+            }
+
+            .form-box p {
+                margin-bottom: 20px;
+                font-size: 14px;
+            }
+
+            input,
+            textarea {
+                width: 100%;
+            }
+
+
+
+
+            /* FOOTER */
+
+            footer {
+                padding: 20px 15px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .copy {
+                border: none;
+                padding: 0;
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .socials {
+                margin: auto;
+            }
+
+            /* BUTTONS */
+
+            button,
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+
+            /* MAP HEIGHT FIX */
+
+            .map iframe {
+                min-height: 400px;
+            }
+
+        }
+
+
+        @media (max-width:420px){
+
+/* HEADER */
+.logo img{
+width:60px;
+}
+
+nav a{
+font-size:16px;
+}
+
+/* HERO */
+.hero{
+height:80vh;
+}
+
+.slide{
+object-position:center;
+}
+
+/* SERVICES */
+.services-grid{
+grid-template-columns:1fr;
+}
+
+.services-card{
+padding:20px;
+}
+
+/* GALLERY */
+.gallery{
+padding:40px 10px;
+}
+
+.gallery-item{
+border-radius:10px;
+}
+
+/* .half,.full{
+height:160px;
+} */
+
+/* STATS */
+.stat h2{
+font-size:22px;
+}
+
+/* TESTIMONIAL */
+.card{
+min-width:200px;
+padding:15px;
+}
+
+.card p{
+font-size:11px;
+}
+
+/* CONTACT */
+.form-box{
+padding:15px;
+}
+
+.form-box h2{
+font-size:15px;
+}
+
+textarea{
+height:90px;
+}
+
+/* BUTTON */
+button{
+font-size:14px;
+padding:10px;
+}
+
+/* DARK MODE BUTTON */
+body > button{
+width:50px!important;
+height:50px!important;
+bottom:20px!important;
+right:20px!important;
+}
+
+}
+
+
+
+/* ===== REAL WATER FLOW BUTTON ===== */
+
+.liquid-btn{
+position:relative;
+overflow:hidden;
+}
+
+.liquid-btn span{
+position:relative;
+z-index:2;
+}
+
+.water{
+position:absolute;
+Right:-50%;
+left:-50%;
+top:100%;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 30% 30%, rgba(158, 231, 182, 0.35), transparent 40%),
+radial-gradient(circle at 70% 60%, rgba(140, 212, 134, 0.377), transparent 45%),
+#5f7f6a;
+border-radius:40%;
+transition:10s ease;
+}
+
+/* hover water rise */
+
+.liquid-btn:hover .water{
+top:-120%;
+animation:waterFlow 5s linear inherit;
+}
+
+/* flowing waves */
+
+@keyframes waterFlow{
+0%{
+transform:translateX(0);
+}
+100%{
+transform:translateX(50%);
+}
+}
+
+
+</style>
+<body>
+
+
+    <!-- PAGE LOADER -->
+
+    <div id="page-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <div class="container">
+
+            <div class="logo">
+<img src="light-logo.png" alt="">
+
+            </div>
+
+            <nav id="nav">
+                <a href="#hero">Home</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Product</a>
+                <a href="#About">About Us</a>
+                <a href="#contact">Contact Us</a>
+
+                
+            </nav>
+
+
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+    </header>
+
+<section class="hero" id="hero">
+
+<div class="hero-wrap">
+
+<!-- LEFT CONTENT -->
+<div class="hero-content">
+
+<h1>We Create Stunning 3D Experiences</h1>
+
+<p>
+We help brands grow with creative 3D models, animations, and product visualizations.
+Our team blends design and technology to deliver engaging digital experiences that
+connect with your audience and elevate your business presence worldwide.
+</p>
+
+<button class="btn-primary liquid-btn">
+<span>Explore More</span>
+<div class="water"></div>
+</button>
+
+</div>
+
+<!-- RIGHT MODEL (UNCHANGED) -->
+<div class="slider">
+<spline-viewer url="https://prod.spline.design/Vq9Gr9vwSyX8vFwo/scene.splinecode"></spline-viewer>
+</div>
+
+</div>
+
+</section>
+
+
+
+    <!---------------- GALLERY SECTION ---------------->
+
+    <section class="gallery reveal" id="gallery" >
+
+        <div class="gallery-container reveal ">
+
+            <div class="gallery-header">
+
+                <h2 class="center">Product</h2>
+
+
+
+            </div>
+
+            <div class="gallery-grid ">
+
+                <!-- LEFT COLUMN -->
+
+                <div class="gallery-col">
+
+                    <div class="gallery-item half  reveal">
+                        <img src="Sun.jpeg">
+                    </div>
+
+                    <div class="gallery-item half  reveal">
+                        <img src="Sun.jpeg">
+                    </div>
+
+                    <div class="gallery-item full  reveal">
+                        <img src="Sun.jpeg">
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+
+                <div class="gallery-col">
+
+                    <div class="gallery-item full  reveal">
+                        <img src="Sun.jpeg">
+                    </div>
+
+                    <div class="gallery-item half  reveal">
+                        <img src="Sun.jpeg">
+                    </div>
+
+                    <div class="gallery-item half  reveal">
+                        <img src="Sun.jpeg">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="gallery-grid ">
+
+                <!-- LEFT COLUMN -->
+
+                <div class="gallery-col reveal">
+
+                    <div class="gallery-item half  reveal">
+                        <img src="../image/Jewellery by Surana_1.jpg">
+                    </div>
+
+                    <div class="gallery-item half  reveal">
+                        <img src="../image/Advt_21-04-22__1.jpg">
+                    </div>
+
+                    <div class="gallery-item full  reveal">
+                        <img src="../image/Bhanwar_ji_tea_21.jpg">
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+
+                <div class="gallery-col">
+
+                    <div class="gallery-item full  reveal">
+                        <img src="../image/Carpet_Folder_Final_File_With_Pasting_Outer.jpg">
+                    </div>
+
+                    <div class="gallery-item half  reveal">
+                        <img src="../image/Cover_4.jpg">
+                    </div>
+
+                    <div class="gallery-item half  reveal">
+                        <img src="../image/Kothari ADVT_Famina_25.7x19.jpg">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<div class="lightbox" id="lightbox">
+<span class="lightbox-close" id="lightboxClose">&times;</span>
+<img id="lightboxImg">
+</div>
+
+
+
+
+    <!------------- number animation ----------------------->
+
+    <section class="stats reveal" id="stats">
+
+        <div class="stats-container">
+
+            <div class="stats-grid">
+
+                <div class="stat">
+                    <h2 data-target="2700">0</h2>
+                    <p>Users</p>
+                </div>
+
+                <div class="stat">
+                    <h2 data-target="1800">0</h2>
+                    <p>Subscribes</p>
+                </div>
+
+                <div class="stat">
+                    <h2 data-target="35">0</h2>
+                    <p>Downloads</p>
+                </div>
+
+                <div class="stat">
+                    <h2 data-target="4">0</h2>
+                    <p>Products</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    
+
+
+    <!-- ======================== services section ================================ -->
+
+<section class="services-section reveal"  id="services">
+
+<h5 class="services-small-title reveal" >WHAT WE OFFER</h5>
+
+<h1 class="services-main-title reveal">
+Where innovation goes hand in hand with creativity.
+</h1>
+
+<div class="services-grid reveal">
+
+<div class="services-card reveal">
+<div class="services-icon">🟦🔴🟡</div>
+<h3>3D Modeling</h3>
+<p>We craft high-quality 3D models for products, characters, and environments — ready for animation, rendering, or AR/VR.</p>
+</div>
+
+<div class="services-card reveal">
+<div class="services-icon">🎬</div>
+<h3>3D Animation</h3>
+<p>3D animation brings your ideas to life with motion, depth, and realism.</p>
+</div>
+
+<div class="services-card reveal">
+<div class="services-icon">🕹️</div>
+<h3>3D Rigging</h3>
+<p>Digital skeleton creation for realistic movement.</p>
+</div>
+
+<div class="services-card reveal">
+<div class="services-icon">🧢</div>
+<h3>Product Visualization</h3>
+<p>Photorealistic 3D product renders.</p>
+</div>
+
+<div class="services-card reveal">
+<div class="services-icon">🎛️</div>
+<h3>ARVR Modeling</h3>
+<p>Optimized models for AR & VR.</p>
+</div>
+
+<div class="services-card reveal">
+<div class="services-icon">🎨</div>
+<h3>Product Mockup</h3>
+<p>High-quality 3D product mockups.</p>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================================== -->
+
+    <!----------------- testimonials ----------------------->
+    <section class="testimonials reveal"  id="testimonials">
+
+
+
+
+
+        <div class="containers  reveal">
+
+            <div class="gallery-header  reveal">
+                <h2 class="center  reveal">Testimonials</h2>
+            </div>
+
+            <div class="track  reveal">
+
+                <!-- ROW 1 LEFT TO RIGHT -->
+
+                <div class="row">
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HOLDEN</h2>
+                        <div class="role">Designer</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>ALPER</h2>
+                        <div class="role">Developer</div>
+                    </div>
+
+                    <!-- DUPLICATE FOR SMOOTH LOOP -->
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HOLDEN</h2>
+                        <div class="role">Designer</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>ALPER</h2>
+                        <div class="role">Developer</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HENRY</h2>
+                        <div class="role">CTO</div>
+                    </div>
+
+                </div>
+
+                <!-- ROW 2 RIGHT TO LEFT -->
+
+                <div class="row reverse">
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HENRY</h2>
+                        <div class="role">CTO</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>ALPER</h2>
+                        <div class="role">Developer</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HOLDEN</h2>
+                        <div class="role">Designer</div>
+                    </div>
+
+                    <!-- DUPLICATE -->
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HENRY</h2>
+                        <div class="role">CTO</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>ALPER</h2>
+                        <div class="role">Developer</div>
+                    </div>
+
+                    <div class="card reveal-scale">
+                        <img src="Sun.jpeg"/>
+                        <p>Edison bulb retro cloud bread echo park.</p>
+                        <div class="bar"></div>
+                        <h2>HOLDEN</h2>
+                        <div class="role">Designer</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-------------------------- contact  ---------------->
+
+    <section class="contact " id="contact">
+
+        <!-- MAP -->
+
+        <div class="map">
+            <iframe class=""
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56940.078236699796!2d75.74877737825919!3d26.87952753495418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db4324eeda797%3A0x2260d13cd55e605c!2sTHIKANA%20MANDIR%20SRI%20GOVINDDEVJI%20%2C%20JAIPUR!5e0!3m2!1sen!2sin!4v1770375812554!5m2!1sen!2sin"
+                width="600" height="600" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <!-- FORM -->
+
+        <div class="container reveal">
+
+            <form class="form-box reveal-right" action="https://formspree.io/f/xrbavgyd" method="POST">
+
+                <h2>Feedback</h2>
+                <p>Post-ironic portland shabby chic echo park, banjo fashion axe</p>
+
+                <div class="field">
+                    <label>Your email</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="field">
+                    <label>Your message</label>
+                    <textarea name="message" required></textarea>
+                </div>
+<button type="submit" class="btn-primary liquid-btn">
+  <span>Send Message</span>
+  <div class="water"></div>
+</button>
+
+                <div class="note">
+                    Chicharrones blog helvetica normcore iceland tousled brook viral artisan.
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-------------------------- footer ---------------->
+
+    <footer class="reveal">
+
+        <div class="footer-container">
+
+            <!-- COPYRIGHT -->
+
+            <div class="copy">
+                © 2020 Tailblocks —
+                <a href="#" style="color:#4b5563;text-decoration:none;">@knyttneve</a>
+            </div>
+
+            <!-- SOCIAL ICONS -->
+            <!-- 
+            <div class="socials">
+
+                <a href="#">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                    </svg>
+                </a>
+
+                <a href="#">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5" />
+                    </svg>
+                </a>
+
+                <a href="#">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" />
+                        <path d="M16 11.37A4 4 0 1112.63 8" />
+                    </svg>
+                </a>
+
+                <a href="#">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" />
+                    </svg>
+                </a>
+
+            </div> -->
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.57/build/spline-viewer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+
+<script>
+
+        /* STICKY HEADER SHADOW */
+
+        const header = document.querySelector("header");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 20) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            /* NAVBAR */
+
+            const ham = document.getElementById("hamburger");
+            const nav = document.getElementById("nav");
+
+            if (ham) {
+                ham.addEventListener("click", () => {
+                    nav.classList.toggle("active");
+                });
+            }
+
+            /* HERO FADE */
+
+            window.addEventListener("load", () => {
+                const hero = document.getElementById("hero");
+                if (hero) hero.classList.add("show");
+            });
+
+
+            /* GALLERY REVEAL */
+
+            const gallery = document.getElementById("gallery");
+            const items = document.querySelectorAll(".gallery-item");
+
+            if (gallery) {
+
+                const galleryObserver = new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            gallery.classList.add("show");
+
+                            items.forEach((item, index) => {
+                                setTimeout(() => {
+                                    item.classList.add("show");
+                                }, index * 150);
+                            });
+
+                        }
+
+                    });
+
+                }, { threshold: .2 });
+
+                galleryObserver.observe(gallery);
+
+            }
+
+
+
+            /* ===== GALLERY FULLSCREEN ===== */
+
+const galleryImages = document.querySelectorAll(".gallery-item img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxClose = document.getElementById("lightboxClose");
+
+galleryImages.forEach(img=>{
+img.addEventListener("click",()=>{
+lightbox.style.display="flex";
+lightboxImg.src=img.src;
+});
+});
+
+lightboxClose.addEventListener("click",()=>{
+lightbox.style.display="none";
+});
+
+lightbox.addEventListener("click",(e)=>{
+if(e.target!==lightboxImg){
+lightbox.style.display="none";
+}
+});
+
+
+
+            /* STATS COUNTER */
+
+            const stats = document.querySelectorAll(".stat h2");
+            const blocks = document.querySelectorAll(".stat");
+            const statsSection = document.getElementById("stats");
+
+            if (statsSection) {
+
+                const statsObserver = new IntersectionObserver(entries => {
+
+                    if (entries[0].isIntersecting) {
+
+                        blocks.forEach((el, i) => {
+                            setTimeout(() => el.classList.add("show"), i * 150);
+                        });
+
+                        stats.forEach(counter => {
+
+                            const target = +counter.dataset.target;
+                            let count = 0;
+                            const speed = target / 80;
+
+                            const update = () => {
+
+                                count += speed;
+
+                                if (count < target) {
+                                    counter.innerText = Math.floor(count);
+                                    requestAnimationFrame(update);
+                                } else {
+                                    counter.innerText =
+                                        target >= 1000 ? (target / 1000).toFixed(1) + "K" : target;
+                                }
+
+                            };
+
+                            update();
+
+                        });
+
+                        statsObserver.disconnect();
+
+                    }
+
+                }, { threshold: .4 });
+
+                statsObserver.observe(statsSection);
+
+            }
+
+        });
+
+
+/* ================= SCROLL REVEAL WITH REVERSE ================= */
+
+const reveals = document.querySelectorAll(".reveal, .reveal-right, .reveal-scale");
+
+const revealObserver = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}else{
+entry.target.classList.remove("show"); // reverse animation
+}
+
+});
+
+},{threshold:0.2});
+
+reveals.forEach(el=>revealObserver.observe(el));
+
+
+
+        /* PAGE LOADER */
+
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("page-loader");
+            if (loader) {
+                loader.classList.add("hide");
+            }
+        });
+
+        /* ================= DARK MODE TOGGLE (NON-DESTRUCTIVE) ================= */
+
+const darkBtn = document.createElement("button");
+darkBtn.innerHTML = "🌙";
+darkBtn.style.position = "fixed";
+darkBtn.style.bottom = "40px";
+darkBtn.style.right = "40px";
+darkBtn.style.width = "70px";
+darkBtn.style.height = "70px";
+darkBtn.style.borderRadius = "50%";
+darkBtn.style.border = "none";
+darkBtn.style.cursor = "pointer";
+darkBtn.style.fontSize = "20px";
+darkBtn.style.zIndex = "99999";
+darkBtn.style.background = "rgb(255 255 255)";
+darkBtn.style.color = "white";
+darkBtn.style.boxShadow = "0 10px 25px rgba(0,0,0,.25)";
+document.body.appendChild(darkBtn);
+
+/* Restore mode */
+
+if(localStorage.getItem("theme")==="dark"){
+document.body.classList.add("dark");
+darkBtn.innerHTML="☀️";
+darkBtn.style.background="#182035";
+}
+
+/* Toggle */
+
+darkBtn.onclick=()=>{
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+darkBtn.innerHTML="☀️";
+darkBtn.style.background="rgb(255 255 255)";   // DARK MODE COLOR
+localStorage.setItem("theme","dark");
+}else{
+darkBtn.innerHTML="🌙";
+darkBtn.style.background="#182035 "; // LIGHT MODE COLOR
+localStorage.setItem("theme","light");
+}
+};
+
+/* Inject dark CSS */
+
+const darkStyle=document.createElement("style");
+darkStyle.innerHTML=`
+
+body.dark{
+background:#0f172a;
+color:#e5e7eb;
+transition:.4s;
+}
+
+/* YOUR ADDED RULES */
+
+body.dark .stats{
+background: #11192f;
+}
+
+body.dark .stat h2{
+color:#ffffff;
+}
+
+body.dark .hamburger span {
+    width: 25px;
+    height: 2px;
+    background: #ffffff;
+}
+
+body.dark .form-box h2{
+color:#ffffff;
+}
+
+body.dark .logo{
+color:#ffffff;
+}
+
+body.dark .hero-content h1{
+font-size:30px;
+color:#ffffff;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+
+body.dark h2{
+color:#ffffff;
+}
+
+
+body.dark .gallery {
+    background-color: #182035;
+    padding: 100px 20px;
+}
+
+body.dark .testimonials {
+            BACKGROUND-COLOR: #182035;
+        }
+
+
+body.dark .services-main-title {
+    color: white;
+    }
+
+body.dark .services-card {
+    min-width: 300px;
+    background: #020617;
+    text-align: center;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgb(141 136 136 / 22%);
+    }
+
+   body.dark .services-card h3{
+    color: rgb(255, 255, 255);
+
+}
+
+body.dark .services-card p{
+  color:#ffffff;
+
+}
+
+
+/* EXISTING DARK STYLES */
+
+body.dark header,
+body.dark .card,
+body.dark .form-box,
+body.dark footer{
+background:#020617;
+color:white;
+}
+
+body.dark nav a,
+body.dark p,
+body.dark .role,
+body.dark .copy{
+color:#cbd5f5;
+}
+
+body.dark input,
+body.dark textarea{
+background:#020617;
+color:white;
+border-color:#334155;
+}
+
+body.dark .gallery-item img{
+filter:brightness(.85);
+}
+
+body.dark button{
+background:#182035;
+}
+
+body.dark .map iframe{
+filter:invert(.9) hue-rotate(180deg);
+}
+
+
+body.dark .water{
+position:absolute;
+Right:-50%;
+left:-50%;
+top:100%;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 30% 30%, rgba(90, 89, 92, 0.35), transparent 40%),
+radial-gradient(circle at 70% 60%, rgba(63, 67, 128, 0.377), transparent 45%),
+#0f12af;
+border-radius:40%;
+transition:10s ease;
+}
+
+
+
+`;
+document.head.appendChild(darkStyle);
+
+
+
+
+
+
+// ==================== 
+/* SERVICES REVEAL */
+
+const serviceCards = document.querySelectorAll('.services-card');
+
+const serviceObserver = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{threshold:.2});
+
+serviceCards.forEach(card=>serviceObserver.observe(card));
+
+
+// =====================================================
+// slide the images 
+const slides=document.querySelectorAll(".slide");
+let index=0;
+
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},3500);
+
+
+
+</script>
+
+
+</body>
+
+</html>
